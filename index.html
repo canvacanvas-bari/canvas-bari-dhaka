@@ -1,6 +1,1484 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ক্যানভাস বাড়ি (Canvas Bari) — আর্ট ক্যানভাস ও ইজেল স্ট্যান্ড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c1829;
+      --navy-2: #15263d;
+      --crimson: #c81e4b;
+      --crimson-dark: #9f1438;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 16px rgba(12,24,41,0.18);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--teal));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn-light {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .search-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: var(--navy-2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3557 65%, var(--teal-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 14px;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .info-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 170px;
+      background: #e2e8f0;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .product-size {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-now {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .price-old {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .calc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12,24,41,0.65);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .photo-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 50;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    🎨 নিজস্ব কারখানায় তৈরি ক্যানভাস ও ইজেল স্ট্যান্ড | ৫০+ পিস অর্ডারে অটোমেটিক ১৫% পাইকারি ডিসকাউন্ট!
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">ক</div>
+        <div>
+          <div class="brand-title">ক্যানভাস বাড়ি</div>
+          <div class="brand-sub">Canvas Bari — কারখানা থেকে সরাসরি</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="openAdminGate()">⚙️ ম্যানেজ স্টোর</button>
+        <button class="btn btn-crimson" onclick="openCart()">🛒 কার্ট (<span id="cartCountHeader">0</span>)</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="text" placeholder="সাইজ লিখুন (যেমন: 4x4, 8x10, 12x16) বা স্ট্যান্ড খুঁজুন..." oninput="renderProducts()" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">৪×৪ ইঞ্চি থেকে ২৪×৩৬ ইঞ্চি পর্যন্ত সব সাইজ রেডি স্টক</span>
+      <h1>শিল্পীর তুলির ছোঁয়ায় নিখুঁত ক্যানভাস ও কাঠের ইজেল স্ট্যান্ড</h1>
+      <p>উন্নতমানের পানামা কটন কাপড়, ডাবল অ্যাক্রিলিক জেসো প্রাইমিং এবং সিজন্ড কাঠের ফ্রেমে তৈরি ক্যানভাস। খুচরা ও ৫০+ পিস পাইকারি অর্ডারে ১৫% বিশেষ ছাড়।</p>
+      <div class="hero-btns">
+        <a href="#productsSection" class="btn btn-crimson">সব সাইজ ও দাম দেখুন</a>
+        <a href="#customCalcSection" class="btn btn-teal">কাস্টম সাইজ ক্যালকুলেটর</a>
+        <button class="btn btn-outline" onclick="openAdminGate()">➕ ছবি / দাম / ক্যাটাগরি এডিট</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <strong>১৮+ রেগুলার ও স্কয়ার সাইজ</strong>
+        <span>৪×৪ থেকে ২৪×৩৬ ইঞ্চি পর্যন্ত সিরিয়াল ক্যানভাস প্রস্তুত।</span>
+      </div>
+      <div class="info-card">
+        <strong>৫০+ পিসে ১৫% পাইকারি ছাড়</strong>
+        <span>কার্টে মোট ৫০ পিস বা তার বেশি হলেই স্বয়ংক্রিয় ১৫% ডিসকাউন্ট।</span>
+      </div>
+      <div class="info-card">
+        <strong>সরাসরি হোয়াটসঅ্যাপ অর্ডার</strong>
+        <span>হোয়াটসঅ্যাপ নম্বর: 01603538204 — দ্রুত কনফার্মেশন ও ডেলিভারি।</span>
+      </div>
+    </section>
+
+    <section id="customCalcSection" class="calc-box">
+      <div class="section-title">📐 কাস্টম সাইজ ক্যানভাস ক্যালকুলেটর</div>
+      <p style="font-size:13px; color:var(--muted);">নিজের পছন্দমতো দৈর্ঘ্য ও প্রস্থ (ইঞ্চিতে) লিখুন। প্রতি স্কয়ার ইঞ্চি হিসাব করে দাম দেখাবে।</p>
+      <div class="calc-inputs">
+        <div class="field">
+          <label>প্রস্থ / Width (ইঞ্চি)</label>
+          <input type="number" id="customW" value="12" min="2" max="120" oninput="updateCustomCalc()" />
+        </div>
+        <div class="field">
+          <label>উচ্চতা / Height (ইঞ্চি)</label>
+          <input type="number" id="customH" value="18" min="2" max="120" oninput="updateCustomCalc()" />
+        </div>
+        <div class="field">
+          <label>পরিমাণ (পিস)</label>
+          <input type="number" id="customQty" value="1" min="1" oninput="updateCustomCalc()" />
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span>আনুমানিক মূল্য: </span>
+          <strong id="customTotalText" style="font-size:18px; color:var(--crimson);">৳0</strong>
+        </div>
+        <button class="btn btn-teal" onclick="addCustomToCart()">কার্টে যোগ করুন</button>
+      </div>
+    </section>
+
+    <section id="productsSection">
+      <div class="section-head">
+        <h2 class="section-title">ক্যানভাস ও ইজেল স্ট্যান্ড সমূহ</h2>
+      </div>
+      <div id="categoryBar" class="cat-bar"></div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ক্যানভাস বাড়ি (Canvas Bari)</strong> | হোয়াটসঅ্যাপ: 01603538204</p>
+    <p style="margin-top:6px;">
+      <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="openAdminGate()">স্টোর ম্যানেজার (PIN: 1234)</button>
+    </p>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})">🏠<span>হোম</span></button>
+    <button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">🖼️<span>সাইজসমূহ</span></button>
+    <button onclick="openAdminGate()">⚙️<span>ম্যানেজ</span></button>
+    <button onclick="openCart()">🛒<span>কার্ট (<span id="cartCountBottom">0</span>)</span></button>
+  </nav>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🛒 আপনার শপিং কার্ট</h3>
+        <button class="btn btn-light" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div id="cartSummaryBox" style="margin-top:14px; font-size:14px;"></div>
+      <div style="margin-top:14px;">
+        <div class="field" style="margin-bottom:8px;">
+          <label>আপনার নাম</label>
+          <input type="text" id="custName" placeholder="নাম লিখুন" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>মোবাইল নম্বর</label>
+          <input type="text" id="custPhone" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>ডেলিভারি এরিয়া</label>
+          <select id="deliveryArea" onchange="renderCart()">
+            <option value="80">ঢাকার ভেতরে (৳80)</option>
+            <option value="130">ঢাকার বাইরে (৳130)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>সম্পূর্ণ ঠিকানা</label>
+          <textarea id="custAddress" rows="2" placeholder="বাড়ি/রোড/এলাকা/জেলা লিখুন"></textarea>
+        </div>
+        <button class="btn btn-teal" style="width:100%; justify-content:center;" onclick="checkoutWhatsApp()">
+          📲 হোয়াটসঅ্যাপে অর্ডার পাঠান (01603538204)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ স্টোর ম্যানেজার (এডিট, অ্যাড, ডিলিট ও কোড এক্সপোর্ট)</h3>
+        <button class="btn btn-light" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminPanelContent">
+        <div class="admin-item" style="background:#eef2ff;">
+          <strong style="display:block; margin-bottom:8px;">➕ নতুন ক্যাটাগরি যোগ করুন</strong>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newCatName" placeholder="নতুন ক্যাটাগরির নাম" style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1;" />
+            <button class="btn btn-teal" onclick="addCategory()">যোগ করুন</button>
+          </div>
+          <div id="categoryDeleteList" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
+        </div>
+
+        <div class="admin-item" style="background:#ecfdf5;">
+          <strong style="display:block; margin-bottom:8px;">➕ নতুন প্রোডাক্ট যোগ করুন</strong>
+          <div class="admin-grid-2">
+            <div class="field">
+              <label>প্রোডাক্টের নাম</label>
+              <input type="text" id="newProdName" placeholder="যেমন: স্ট্রেচড ক্যানভাস (১৪×১৮ ইঞ্চি)" />
+            </div>
+            <div class="field">
+              <label>ক্যাটাগরি</label>
+              <select id="newProdCat"></select>
+            </div>
+            <div class="field">
+              <label>সাইজ / বিবরণ</label>
+              <input type="text" id="newProdSize" placeholder="14x18 ইঞ্চি" />
+            </div>
+            <div class="field">
+              <label>ব্যাজ (ঐচ্ছিক)</label>
+              <input type="text" id="newProdBadge" placeholder="নতুন / বেস্ট সেল" />
+            </div>
+            <div class="field">
+              <label>বিক্রয়মূল্য (৳)</label>
+              <input type="number" id="newProdPrice" placeholder="220" />
+              <div class="field-hint">কাস্টমার এই দামে কিনবে</div>
+            </div>
+            <div class="field">
+              <label>আগের দাম / কাটা দাম (৳)</label>
+              <input type="number" id="newProdOldPrice" placeholder="260" />
+              <div class="field-hint">অফার বোঝাতে কাটা দামে দেখাবে</div>
+            </div>
+          </div>
+
+          <div class="photo-row">
+            <img id="newProdPreview" class="photo-preview" src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=400&q=60" alt="Preview" />
+            <div style="flex:1; min-width:180px;">
+              <input type="text" id="newProdImg" placeholder="ছবির লিংক বা GitHub ফাইলের নাম (যেমন: canvas.jpg)" oninput="document.getElementById('newProdPreview').src = this.value || 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=400&q=60'" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1;" />
+            </div>
+            <label class="btn btn-light" style="cursor:pointer;"><!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ক্যানভাস বাড়ি (Canvas Bari) — আর্ট ক্যানভাস ও ইজেল স্ট্যান্ড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c1829;
+      --navy-2: #15263d;
+      --crimson: #c81e4b;
+      --crimson-dark: #9f1438;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 16px rgba(12,24,41,0.18);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--teal));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn-light {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .search-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: var(--navy-2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3557 65%, var(--teal-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 14px;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .info-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 170px;
+      background: #e2e8f0;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .product-size {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-now {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .price-old {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .calc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12,24,41,0.65);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .photo-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 50;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    🎨 নিজস্ব কারখানায় তৈরি ক্যানভাস ও ইজেল স্ট্যান্ড | ৫০+ পিস অর্ডারে অটোমেটিক ১৫% পাইকারি ডিসকাউন্ট!
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">ক</div>
+        <div>
+          <div class="brand-title">ক্যানভাস বাড়ি</div>
+          <div class="brand-sub">Canvas Bari — কারখানা থেকে সরাসরি</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="openAdminGate()">⚙️ ম্যানেজ স্টোর</button>
+        <button class="btn btn-crimson" onclick="openCart()">🛒 কার্ট (<span id="cartCountHeader">0</span>)</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="text" placeholder="সাইজ লিখুন (যেমন: 4x4, 8x10, 12x16) বা স্ট্যান্ড খুঁজুন..." oninput="renderProducts()" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">৪×৪ ইঞ্চি থেকে ২৪×৩৬ ইঞ্চি পর্যন্ত সব সাইজ রেডি স্টক</span>
+      <h1>শিল্পীর তুলির ছোঁয়ায় নিখুঁত ক্যানভাস ও কাঠের ইজেল স্ট্যান্ড</h1>
+      <p>উন্নতমানের পানামা কটন কাপড়, ডাবল অ্যাক্রিলিক জেসো প্রাইমিং এবং সিজন্ড কাঠের ফ্রেমে তৈরি ক্যানভাস। খুচরা ও ৫০+ পিস পাইকারি অর্ডারে ১৫% বিশেষ ছাড়।</p>
+      <div class="hero-btns">
+        <a href="#productsSection" class="btn btn-crimson">সব সাইজ ও দাম দেখুন</a>
+        <a href="#customCalcSection" class="btn btn-teal">কাস্টম সাইজ ক্যালকুলেটর</a>
+        <button class="btn btn-outline" onclick="openAdminGate()">➕ ছবি / দাম / ক্যাটাগরি এডিট</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <strong>১৮+ রেগুলার ও স্কয়ার সাইজ</strong>
+        <span>৪×৪ থেকে ২৪×৩৬ ইঞ্চি পর্যন্ত সিরিয়াল ক্যানভাস প্রস্তুত।</span>
+      </div>
+      <div class="info-card">
+        <strong>৫০+ পিসে ১৫% পাইকারি ছাড়</strong>
+        <span>কার্টে মোট ৫০ পিস বা তার বেশি হলেই স্বয়ংক্রিয় ১৫% ডিসকাউন্ট।</span>
+      </div>
+      <div class="info-card">
+        <strong>সরাসরি হোয়াটসঅ্যাপ অর্ডার</strong>
+        <span>হোয়াটসঅ্যাপ নম্বর: 01603538204 — দ্রুত কনফার্মেশন ও ডেলিভারি।</span>
+      </div>
+    </section>
+
+    <section id="customCalcSection" class="calc-box">
+      <div class="section-title">📐 কাস্টম সাইজ ক্যানভাস ক্যালকুলেটর</div>
+      <p style="font-size:13px; color:var(--muted);">নিজের পছন্দমতো দৈর্ঘ্য ও প্রস্থ (ইঞ্চিতে) লিখুন। প্রতি স্কয়ার ইঞ্চি হিসাব করে দাম দেখাবে।</p>
+      <div class="calc-inputs">
+        <div class="field">
+          <label>প্রস্থ / Width (ইঞ্চি)</label>
+          <input type="number" id="customW" value="12" min="2" max="120" oninput="updateCustomCalc()" />
+        </div>
+        <div class="field">
+          <label>উচ্চতা / Height (ইঞ্চি)</label>
+          <input type="number" id="customH" value="18" min="2" max="120" oninput="updateCustomCalc()" />
+        </div>
+        <div class="field">
+          <label>পরিমাণ (পিস)</label>
+          <input type="number" id="customQty" value="1" min="1" oninput="updateCustomCalc()" />
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span>আনুমানিক মূল্য: </span>
+          <strong id="customTotalText" style="font-size:18px; color:var(--crimson);">৳0</strong>
+        </div>
+        <button class="btn btn-teal" onclick="addCustomToCart()">কার্টে যোগ করুন</button>
+      </div>
+    </section>
+
+    <section id="productsSection">
+      <div class="section-head">
+        <h2 class="section-title">ক্যানভাস ও ইজেল স্ট্যান্ড সমূহ</h2>
+      </div>
+      <div id="categoryBar" class="cat-bar"></div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ক্যানভাস বাড়ি (Canvas Bari)</strong> | হোয়াটসঅ্যাপ: 01603538204</p>
+    <p style="margin-top:6px;">
+      <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="openAdminGate()">স্টোর ম্যানেজার (PIN: 1234)</button>
+    </p>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})">🏠<span>হোম</span></button>
+    <button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">🖼️<span>সাইজসমূহ</span></button>
+    <button onclick="openAdminGate()">⚙️<span>ম্যানেজ</span></button>
+    <button onclick="openCart()">🛒<span>কার্ট (<span id="cartCountBottom">0</span>)</span></button>
+  </nav>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🛒 আপনার শপিং কার্ট</h3>
+        <button class="btn btn-light" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div id="cartSummaryBox" style="margin-top:14px; font-size:14px;"></div>
+      <div style="margin-top:14px;">
+        <div class="field" style="margin-bottom:8px;">
+          <label>আপনার নাম</label>
+          <input type="text" id="custName" placeholder="নাম লিখুন" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>মোবাইল নম্বর</label>
+          <input type="text" id="custPhone" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>ডেলিভারি এরিয়া</label>
+          <select id="deliveryArea" onchange="renderCart()">
+            <option value="80">ঢাকার ভেতরে (৳80)</option>
+            <option value="130">ঢাকার বাইরে (৳130)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>সম্পূর্ণ ঠিকানা</label>
+          <textarea id="custAddress" rows="2" placeholder="বাড়ি/রোড/এলাকা/জেলা লিখুন"></textarea>
+        </div>
+        <button class="btn btn-teal" style="width:100%; justify-content:center;" onclick="checkoutWhatsApp()">
+          📲 হোয়াটসঅ্যাপে অর্ডার পাঠান (01603538204)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ স্টোর ম্যানেজার (এডিট, অ্যাড, ডিলিট ও কোড এক্সপোর্ট)</h3>
+        <button class="btn btn-light" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminPanelContent">
+        <div class="admin-item" style="background:#eef2ff;">
+          <strong style="display:block; margin-bottom:8px;">➕ নতুন ক্যাটাগরি যোগ করুন</strong>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newCatName" placeholder="নতুন ক্যাটাগরির নাম" style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1;" />
+            <button class="btn btn-teal" onclick="addCategory()">যোগ করুন</button>
+          </div>
+          <div id="categoryDeleteList" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
+        </div>
+
+        <div class="admin-item" style="background:#ecfdf5;">
+          <strong style="display:block; margin-bottom:8px;">➕ নতুন প্রোডাক্ট যোগ করুন</strong>
+          <div class="admin-grid-2">
+            <div class="field">
+              <label>প্রোডাক্টের নাম</label>
+              <input type="text" id="newProdName" placeholder="যেমন: স্ট্রেচড ক্যানভাস (১৪×১৮ ইঞ্চি)" />
+            </div>
+            <div class="field">
+              <label>ক্যাটাগরি</label>
+              <select id="newProdCat"></select>
+            </div>
+            <div class="field">
+              <label>সাইজ / বিবরণ</label>
+              <input type="text" id="newProdSize" placeholder="14x18 ইঞ্চি" />
+            </div>
+            <div class="field">
+              <label>ব্যাজ (ঐচ্ছিক)</label>
+              <input type="text" id="newProdBadge" placeholder="নতুন / বেস্ট সেল" />
+            </div>
+            <div class="field">
+              <label>বিক্রয়মূল্য (৳)</label>
+              <input type="number" id="newProdPrice" placeholder="220" />
+              <div class="field-hint">কাস্টমার এই দামে কিনবে</div>
+            </div>
+            <div class="field">
+              <label>আগের দাম / কাটা দাম (৳)</label>
+              <input type="number" id="newProdOldPrice" placeholder="260" />
+              <div class="field-hint">অফার বোঝাতে কাটা দামে দেখাবে</div>
+            </div>
+          </div>
+
+          <div class="photo-row">
+            <img id="newProdPreview" class="photo-preview" src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=400&q=60" alt="Preview" />
+            <div style="flex:1; min-width:180px;">
+              <input type="text" id="newProdImg" placeholder="ছবির লিংক বা GitHub ফাইলের নাম (যেমন: canvas.jpg)" oninput="document.getElementById('newProdPreview').src = this.value || 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=400&q=60'" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1;" />
+            </div>
+            <label class="btn btn-light" style="cursor:pointer;"><!DOCTYPE html>
+<html lang="bn">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ক্যানভাস বাড়ি - কারখানা থেকে পাইকারি ও খুচরা ক্যানভাস</title>
